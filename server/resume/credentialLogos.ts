@@ -1,28 +1,8 @@
 // Official-logo resolution for credential marks in the resume PDF.
-//
-// ── TRADEMARK / LICENSING NOTICE ─────────────────────────────────────────────
-// Official certification marks (American Red Cross & American Heart Association
-// for CPR / First Aid, state nursing-board seals, CDPH registry marks, etc.)
-// are TRADEMARKED. This project ships NO such images. You may only place a logo
-// file here if you hold the rights/permission to use it. Many of these
-// credentials (CNA, LVN, RN) are state-issued and have no single canonical
-// logo at all. Where no licensed logo is present, the renderer draws a
-// trademark-safe category badge instead.
-//
-// ── HOW TO ADD A LOGO ────────────────────────────────────────────────────────
-// Drop an image (PNG or JPG) into `server/resume/assets/` named after the
-// credential kind in lowercase — e.g.:
-//     server/resume/assets/cpr.png          → used for CPR
-//     server/resume/assets/first_aid.png    → used for First Aid
-//     server/resume/assets/cna.png          → used for CNA
-// The renderer picks it up automatically on the next request. No code change.
-// (Full kind list: cna, lvn, rn, rcfe_admin, arf_admin, dsp_year_1,
-//  dsp_year_2, med_tech, mandated_reporter, rcfe_40_hour, live_scan, tb,
-//  cpr, first_aid, other.)
-//
-// For a non-conventional path, add an explicit override in CREDENTIAL_LOGO_PATH
-// below; it takes precedence over the convention lookup.
-
+// Ships NO trademarked images; drop a licensed logo into
+// `server/resume/assets/` named after the credential kind in lowercase
+// (e.g. cpr.png). Renderer picks it up automatically; otherwise it draws
+// a trademark-safe category badge. Explicit overrides below take precedence.
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -30,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import type { CredentialKind } from "@shared/schema";
 
 const ASSETS_DIR = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
+  typeof __filename !== "undefined" ? path.dirname(__filename) : path.dirname(fileURLToPath(import.meta.url)),
   "assets",
 );
 
