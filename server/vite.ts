@@ -6,7 +6,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const __dirname = typeof __filename !== "undefined" ? path.dirname(__filename) : path.dirname(fileURLToPath(import.meta.url));
 import { nanoid } from "nanoid";
 
 const viteLogger = createLogger();
